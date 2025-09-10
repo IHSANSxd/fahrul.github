@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Paskibra - Pasukan Pengibar Bendera Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #e53e3e, #ffffff, #1a365d);
+            background-size: 300% 300%;
+            animation: gradientShift 10s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #e53e3e;
+            text-shadow: 0 0 5px rgba(229, 62, 62, 0.5);
+        }
+        .hero-section {
+            height: 80vh;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            color: white;
+        }
+        .btn-custom {
+            background: linear-gradient(45deg, #e53e3e, #1a365d);
+            border: none;
+            padding: 12px 24px;
+            color: white;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .btn-custom:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        .card-custom {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .card-custom:hover {
+            transform: translateY(-5px);
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        .gallery-item img {
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e53e3e;
+        }
+        /* Animasi Header Penutup */
+        header {
+            transition: all 0.3s ease;
+        }
+        header.shrunk {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+        header.shrunk.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        /* Animasi Footer Muncul */
+        footer {
+            transform: translateY(100%);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+        footer.in-view {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        /* Typing Animation untuk Judul */
+        .typing-effect {
+            overflow: hidden;
+            border-right: 2px solid white;
+            white-space: nowrap;
+            animation: typing 4s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: white; }
+        }
+    </style>
+</head>
+<body>
+    <header id="main-header" class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <h1 class="text-2xl font-bold text-gray-800">Paskibra Indonesia</h1>
+            </div>
+            <ul class="flex space-x-6">
+                <li><a href="#tentang" class="nav-link text-gray-700">Tentang</a></li>
+                <li><a href="#galeri" class="nav-link text-gray-700">Galeri</a></li>
+                <li><a href="#sejarah" class="nav-link text-gray-700">Sejarah</a></li>
+                <li><a href="#kontak" class="nav-link text-gray-700">Kontak</a></li>
+            </ul>
+            <button id="close-header-btn" class="bg-red-500 text-white px-3 py-1 rounded hidden">Tutup Header</button>
+        </nav>
+    </header>
+
+    <section class="hero-section">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/06c47239-55d5-43a2-ab72-efc3fd8df5fa.png" alt="Pemandangan hero bendera Indonesia berkibar megah di lapangan upacara dengan pasukan Paskibra yang berbaris rapi, dengan wattung hijau merdeka di latar belakang, cahaya matahari terbit, suasana pagi yang patriotik" class="w-full h-full object-cover" onerror="this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2ecc8b36-2141-4c59-b984-4391dd884151.png';">
+        <div class="hero-overlay">
+            <h2 class="typing-effect text-5xl font-extrabold mb-4 drop-shadow-lg">Selamat Datang di Dunia Paskibra</h2>
+            <p class="text-xl mb-6 max-w-2xl">Pasukan Pengibar Bendera yang Berjuang untuk Kejayaan Bangsa Indonesia</p>
+            <button class="btn-custom" onclick="scrollToSection('tentang')">Pelajari Lebih Lanjut</button>
+        </div>
+    </section>
+
+    <section id="tentang" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h3 class="text-4xl font-bold text-center mb-12 text-gray-800">Tentang Paskibra</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card-custom p-6">
+                    <h4 class="text-2xl font-semibold mb-4 text-red-600">Apa itu Paskibra?</h4>
+                    <p class="text-gray-700 leading-relaxed">Paskibra adalah singkatan dari Pasukan Pengibar Bendera, sebuah kesatuan yang bertugas mengibarkan dan menurunkan bendera Merah Putih pada acara-acara kenegaraan di Indonesia. Mereka melambangkan disiplin, ketegasan, dan cinta tanah air.</p>
+                </div>
+                <div class="card-custom p-6">
+                    <h4 class="text-2xl font-semibold mb-4 text-blue-600">Tugas dan Peran</h4>
+                    <p class="text-gray-700 leading-relaxed">Selain mengibarkan bendera, Paskibra juga berperan dalam menjaga simbol nasional dan memperingati hari-hari penting bangsa. Mereka dilatih untuk tampil maksimal dalam parade dan upacara resmi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeri" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h3 class="text-4xl font-bold text-center mb-12 text-gray-800">Galeri Paskibra</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="gallery-item card-custom overflow-hidden">
+                    <img src="gambar/camat2024.jpg" alt="Latihan Paskibra di lapangan hijau dengan formasi barisan rapi, bendera Indonesia di tangan kiri, ekspresi serius dan fokus para anggota" class="w-full h-48 object-cover" onerror="this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b0077187-f122-4e9b-98bc-c61c4e47354c.png/fallback';">
+                </div>
+                <div class="gallery-item card-custom overflow-hidden">
+                    <img src="gambar/paskib2024.jpg" alt="Upacara pengibaran bendera pada pagi hari dengan bendera berkibar tinggi, pasukan berkumis merah dan seragam putih berdiri tegap di depan Monumen Nasional Jakarta" class="w-full h-48 object-cover" onerror="this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4d0089bb-babc-4c96-b9c9-677508c00892.png';">
+                </div>
+                <div class="gallery-item card-custom overflow-hidden">
+                    <img src="gambar/smk2024.jpeg" alt="Tim Paskibra dalam formasi parade di jalanan kota, dengan band musik tentara dan penonton bergelombang, suasana meriah namun disiplin" class="w-full h-48 object-cover" onerror="this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bb865c10-ab76-4498-be9c-b8c712a75563.png';">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sejarah" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h3 class="text-4xl font-bold text-center mb-12 text-gray-800">Sejarah Paskibra</h3>
+            <div class="timeline-item max-w-4xl mx-auto relative">
+                <div class="ml-8 mb-8 pb-8">
+                    <h4 class="text-xl font-semibold text-red-600">Asal Usul (1945)</h4>
+                    <p class="text-gray-700">Paskibra pertama kali terbentuk setelah kemerdekaan Indonesia, sebagai bagian dari upacara kebangsaan.</p>
+                </div>
+                <div class="ml-8 mb-8 pb-8">
+                    <h4 class="text-xl font-semibold text-blue-600">Perkembangan (1960-an)</h4>
+                    <p class="text-gray-700">Paskibra menjadi lebih terorganisir dengan standar latihan yang ketat dan peran dalam peringatan 17 Agustus.</p>
+                </div>
+                <div class="ml-8">
+                    <h4 class="text-xl font-semibold text-green-600">Modernisasi (2000-an)</h4>
+                    <p class="text-gray-700">Paskibra kini menggunakan teknologi dan metode pelatihan modern, sambil mempertahankan tradisi patriotik.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="main-footer" class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+                <h3 class="text-2xl font-bold mb-4">Kontak Kami</h3>
+                <p class="mb-2">Alamat: bitin, Indonesia</p>
+                <p class="mb-2">Email: info@paskibra.go.id</p>
+                <p>Telepon: +62 852-4978-5440</p>
+            </div>
+            <div>
+                <h3 class="text-2xl font-bold mb-4">Ikuti Kami</h3>
+                <p>Akun resmi di media sosial untuk update terbaru tentang Paskibra Indonesia.</p>
+                <div class="flex space-x-4 mt-4">
+                    <a href="#;" class="bg-red-500 hover:bg-red-700 px-4 py-2 rounded transition" onclick="alert('Facebook diklik')">Facebook</a>
+                    <a href="#;" class="bg-blue-500 hover:bg-blue-700 px-4 py-2 rounded transition" onclick="alert('Twitter diklik')">Twitter</a>
+                    <a href="#paskibra_smkshabit;" class="bg-pink-500 hover:bg-pink-700 px-4 py-2 rounded transition" onclick="alert('Instagram diklik')">ig paskibra_smkshabit</a>
+                </div>
+            </div>
+        </div>
+        <p class="text-center mt-8 text-sm">© 2025 Paskibra smkshabit. Dibuat dengan cinta untuk bangsa.</p>
+    </footer>
+
+    <script>
+        // Fungsi scrollToSection
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Animasi Header: Hide/Show pada scroll
+        let lastScrollY = window.scrollY;
+        const header = document.getElementById('main-header');
+        const closeBtn = document.getElementById('close-header-btn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > lastScrollY) {
+                header.classList.add('shrunk');
+                header.classList.remove('show');
+            } else {
+                header.classList.remove('shrunk');
+                header.classList.add('show');
+            }
+            lastScrollY = window.scrollY;
+        });
+
+        // Tombol Tutup Header
+        closeBtn.addEventListener('click', () => {
+            header.classList.add('shrunk');
+        });
+
+        // Animasi Footer: Muncul saat dalam view
+        const footer = document.getElementById('main-footer');
+        const footerObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    footer.classList.add('in-view');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        footerObserver.observe(footer);
+
+        // Tambah animate-in pada card
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        });
+
+        document.querySelectorAll('.card-custom').forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>
+</content>
+</create_file>
